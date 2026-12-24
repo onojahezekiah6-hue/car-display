@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Lamborghini Revuelto — Car Studio</title>
+        <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            background: #101114;
+            color: #f6f3ed;
+            font-family: Arial,Helvetica,sans-serif;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 5%;
+            background: linear-gradient(#101114dd,transparent);
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: -2px;
+            font-size: 27px;
+        }
+
+        .mark {
+            color: #dcff52;
+            margin-right: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav a,.eyebrow,.meta,.scroll {
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #d1d1ca;
+        }
+
+        nav a:hover {
+            color: #dcff52;
+        }
+
+        .stage {
+            height: 100vh;
+            min-height: 540px;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 52% 58%,#383a37 0%,#20221f 35%,#101114 75%);
+        }
+
+        .grid {
+            position: absolute;
+            inset: 55% -50% -45%;
+            background-image: linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+            background-size: 65px 65px;
+            transform: perspective(220px) rotateX(48deg);
+            mask-image: linear-gradient(transparent,#000 30%,transparent 90%);
+            pointer-events: none;
+        }
+
+        .intro {
+            position: absolute;
+            top: 16%;
+            left: 6%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            color: #dcff52;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #dcff52;
+            border-radius: 50%;
+            box-shadow: 0 0 16px #dcff5277;
+        }
+
+        h1 {
+            font-size: clamp(60px,10.8vw,180px);
+            line-height: .85;
+            letter-spacing: -.085em;
+            margin: 20px 0 0;
+            font-weight: 900;
+        }
+
+        canvas {
+            position: absolute;
+            width: 100%;
+            height: 72%;
+            top: 25%;
+            left: 0;
+        }
+
+        .bottom {
+            position: absolute;
+            bottom: 5%;
+            left: 6%;
+            right: 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            z-index: 2;
+        }
+
+        .scroll {
+            color: #c0c0b8;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .arrow {
+            border: 1px solid #777;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .meter {
+            width: 125px;
+            height: 2px;
+            background: #ffffff30;
+            margin-top: 10px;
+        }
+
+        .fill {
+            height: 100%;
+            background: #dcff52;
+            width: 0;
+        }
+
+        .meta {
+            text-align: right;
+            color: #c0c0b8;
+        }
+
+        .chapters {
+            position: relative;
+            margin-top: -100vh;
+            pointer-events: none;
+        }
+
+        .chapter {
+            height: 100vh;
+            min-height: 540px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 0 6% 13%;
+        }
+
+        .card {
+            width: min(320px,75vw);
+            padding: 20px 23px;
+            border-left: 2px solid #dcff52;
+            background: #151715dc;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .card h2 {
+            font-size: 26px;
+            margin: 8px 0;
+        }
+
+        .card p {
+            color: #c4c5bd;
+            line-height: 1.5;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .chapter.active .card {
+            opacity: 1;
+        }
+
+        .end {
+            position: relative;
+            background: #dcff52;
+            color: #171913;
+            padding: 45px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .end a {
+            font-weight: bold;
+            border-bottom: 1px solid;
+        }
+
+        .end strong {
+            font-size: 24px;
+            letter-spacing: -1px;
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 18px 5%;
+            }
+            nav {
+                gap: 12px;
+            }
+            nav a {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+            .intro {
+                top: 19%;
+            }
+            canvas {
+                top: 28%;
+                height: 55%;
+            }
+            .chapter {
+                padding-bottom: 20%;
+            }
+            .card {
+                padding: 12px 15px;
+            }
+            .card h2 {
+                font-size: 19px;
+            }
+            .card p {
+                font-size: 12px;
+            }
+            .end {
+                gap: 15px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                scroll-behavior: auto!important;
+                transition: none!important;
+            }
+        }
+        .paint-picker {
+            position: absolute;
+            left: 6%;
+            bottom: 12%;
+            z-index: 4;
+        }
+
+        .paint-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border: 1px solid #ffffff40;
+            border-radius: 30px;
+            background: #171917ee;
+            color: #f6f3ed;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .paint-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ffffff70;
+            background: #f57019;
+        }
+
+        .paint-panel {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            width: min(360px, 88vw);
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 18px;
+            border: 1px solid #ffffff30;
+            border-radius: 16px;
+            background: #191b1a;
+            box-shadow: 0 12px 35px #0008;
+        }
+
+        .paint-panel[hidden] {
+            display: none;
+        }
+
+        .paint-panel h2 {
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
+
+        .paint-panel p {
+            margin: 0 0 14px;
+            color: #bfc1b9;
+            font-size: 12px;
+        }
+
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 7px;
+        }
+
+        .swatch {
+            aspect-ratio: 1;
+            min-width: 0;
+            border: 1px solid #ffffff50;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .swatch[aria-pressed="true"] {
+            outline: 2px solid #dcff52;
+            outline-offset: 2px;
+        }
+
+        .swatch:focus-visible, .paint-toggle:focus-visible {
+            outline: 2px solid #dcff52;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 420px) {
+            .swatches {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="#start"><span class="mark">◈</span>LAMBORGHINI</a>
+            <nav>
+                <a href="#start">Overview</a>
+                <a href="#design">Design</a>
+                <a href="#detail">Details</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="stage" id="start" aria-label="Interactive rotating car showcase">
+                <div class="grid"></div>
+                <div class="intro">
+                    <div class="eyebrow"><span class="dot"></span> Car studio / 001</div>
+                    <h1>REVUELTO</h1>
+                </div>
+                <canvas id="car" aria-label="An orange Lamborghini Revuelto inspired 3D car rotating as you scroll" role="img"></canvas>
+                <div class="paint-picker" id="paint-picker">
+                    <div class="paint-panel" id="paint-panel" hidden>
+                        <h2>Paint colors</h2>
+                        <p>Choose from 50 finishes.</p>
+                        <div class="swatches" id="swatches" role="group" aria-label="Car paint colors"></div>
+                    </div>
+                    <button class="paint-toggle" id="paint-toggle" type="button" aria-expanded="false" aria-controls="paint-panel">
+                        <span class="paint-preview" id="paint-preview"></span>
+                        <span id="paint-name">Arancio Orange</span>
+                        <span aria-hidden="true">⌄</span>
+                    </button>
+                </div>
+                <div class="bottom">
+                    <div class="scroll"><span class="arrow">↓</span> Scroll to rotate</div>
+                    <div class="meta">
+                        <span id="angle">000°</span>
+                        <div class="meter"><div class="fill" id="fill"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="chapters">
+                <section class="chapter" aria-hidden="true"></section>
+                <section class="chapter" id="design">
+                    <div class="card">
+                        <div class="eyebrow">01 / Form</div>
+                        <h2> Sculpted body</h2>
+                        <p>Angular bodywork and large side intakes define the Revuelto silhouette.</p>
+                    </div>
+                </section>
+                <section class="chapter" id="detail">
+                    <div class="card">
+                        <div class="eyebrow">02 / Detail</div>
+                        <h2>V12 design</h2>
+                        <p>Explore the exposed engine bay, Y-shaped lights and twin hexagonal exhausts.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="end">
+            <strong>REVUELTO / Studio</strong>
+            <a href="#start">Back to top ↑</a>
+        </footer>
+        <script src="renderer.js"></script>
+        <script src="car.js"></script>
+    </body>
+</html>
